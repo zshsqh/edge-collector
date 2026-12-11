@@ -1,17 +1,18 @@
-# CMake build directories
-/build/
-/build_check/
-
-# SQLite runtime data and backups
-/data/
-
-# Compiled test binary
-/tests/day10_bench
-
-# Compiler outputs
+build*/
+cmake-build*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
 *.o
-*.out
-
-# Editor temporary files
-*.swp
-*~
+*.a
+*.so
+.env
+.vscode/
+.idea/

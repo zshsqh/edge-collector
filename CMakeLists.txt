@@ -10,18 +10,29 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(SQLite3 REQUIRED)
 find_package(Threads REQUIRED)
 
-enable_testing()
+# 网络层 / 协议层源码（V2.1 Reactor）
+set(NET_SOURCES
+    src/net/Buffer.cpp
+    src/net/Channel.cpp
+    src/net/EpollPoller.cpp
+    src/net/EventLoop.cpp
+    src/net/Acceptor.cpp
+    src/net/TcpConnection.cpp
+    src/net/TcpServer.cpp
+)
 
-# 设备模拟器
+# 设备模拟器（保持不变）
 add_executable(device_sim
     src/device_sim.cpp
 )
 target_include_directories(device_sim PRIVATE include)
 
-# 网关
+# 网关（V2.2：Reactor + DatabaseWriter 异步写库）
 add_executable(gateway
     src/gateway.cpp
     src/local_store.cpp
+    src/storage/DatabaseWriter.cpp
+    ${NET_SOURCES}
 )
 target_include_directories(gateway PRIVATE include)
 target_link_libraries(gateway PRIVATE
@@ -29,7 +40,7 @@ target_link_libraries(gateway PRIVATE
     Threads::Threads
 )
 
-# 中心服务
+# 中心服务（保持不变）
 add_executable(center
     src/center.cpp
 )
@@ -38,15 +49,3 @@ target_link_libraries(center PRIVATE
     SQLite::SQLite3
     Threads::Threads
 )
-
-# 消息解析单元测试
-add_executable(test_device_message
-    tests/test_device_message.cpp
-)
-target_include_directories(test_device_message PRIVATE include)
-
-add_test(
-    NAME device_message_parser
-    COMMAND test_device_message
-)
-
